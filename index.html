@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderlust | Travel Diary</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f8f5;
+    color: #333;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+}
+
+header h2 {
+    color: #26745b;
+    letter-spacing: 2px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #26745b;
+}
+
+/* HOME */
+
+.hero {
+    height: 75vh;
+    background:
+    linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600")
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #26745b;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+}
+
+.btn:hover {
+    background: #164b3a;
+}
+
+/* GALLERY */
+
+.gallery-section {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.gallery-section h2,
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.photo {
+    background: white;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    transition: transform .3s;
+    cursor: pointer;
+}
+
+.photo:hover {
+    transform: translateY(-7px);
+}
+
+.photo img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.photo h3 {
+    padding: 15px 5px;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 65px 15%;
+    text-align: center;
+    background: #e8f0eb;
+}
+
+.about p {
+    max-width: 650px;
+    margin: 20px auto;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* FOOTER */
+
+footer {
+    background: #183d32;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* IMAGE POPUP */
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.popup img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h2>WANDERLUST 🌍</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Explore. Travel. Remember.</h1>
+        <p>Collect moments, not things.</p>
+        <a href="#gallery" class="btn">Explore Gallery</a>
+    </div>
+</section>
+
+<!-- GALLERY SECTION -->
+
+<section class="gallery-section" id="gallery">
+
+    <h2>My Travel Memories</h2>
+    <p class="subtitle">
+        Every picture tells a beautiful story.
+    </p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700" alt="Beach">
+            <h3>Beach Paradise</h3>
+        </div>
+
+        <div class="photo">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700" alt="Mountain">
+            <h3>Mountain Escape</h3>
+        </div>
+
+        <div class="photo">
+            <img src="https://images.unsplash.com/photo-1472120435266-53107fd0c44a?w=700" alt="Sunset">
+            <h3>Golden Sunset</h3>
+        </div>
+
+        <div class="photo">
+            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" alt="Forest">
+            <h3>Into the Forest</h3>
+        </div>
+
+        <div class="photo">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="City">
+            <h3>City Lights</h3>
+        </div>
+
+        <div class="photo">
+            <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=700" alt="Waterfall">
+            <h3>Nature's Beauty</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+    <h2>About My Journey</h2>
+
+    <p>
+        Travelling is not just about visiting places.
+        It is about experiencing new cultures,
+        discovering nature and creating memories
+        that last forever.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 Wanderlust | Made with ❤️</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const photos = document.querySelectorAll(".photo img");
+
+photos.forEach(function(photo) {
+
+    photo.addEventListener("click", function() {
+
+        const popup = document.createElement("div");
+
+        popup.className = "popup";
+
+        popup.innerHTML = `
+            <span class="close">&times;</span>
+            <img src="${photo.src}" alt="${photo.alt}">
+        `;
+
+        document.body.appendChild(popup);
+
+        popup.querySelector(".close").onclick = function() {
+            popup.remove();
+        };
+
+        popup.onclick = function(event) {
+            if (event.target === popup) {
+                popup.remove();
+            }
+        };
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
